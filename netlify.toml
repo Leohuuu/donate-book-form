@@ -7,3 +7,20 @@
   from = "/*"
   to = "/Donate.html"
   status = 200
+
+[[notification]]
+  id = "donate-form-notification"
+  type = "email"
+  to = "3894895786@qq.com"
+  subject = "新的捐书申请"
+  from = "donate@curious-brioche-5a2c2a.netlify.app"
+  template = """
+  您收到了新的捐书申请！
+
+  书籍类型: {{ formData.book_type }}
+  捐书数量: {{ formData.book_count }} 本
+  联系人姓名: {{ formData.name }}
+  联系电话: {{ formData.phone }}
+  电子邮箱: {{ formData.email }}
+  备注信息: {{ formData.message }}
+  """
