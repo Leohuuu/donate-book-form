@@ -18,6 +18,7 @@
   您收到了新的捐书申请！
 
   书籍类型: {{ formData.book_type }}
+  书籍成色: {{ formData.book_condition }}
   捐书数量: {{ formData.book_count }} 本
   联系人姓名: {{ formData.name }}
   联系电话: {{ formData.phone }}
