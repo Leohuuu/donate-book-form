@@ -179,7 +179,8 @@
             <p>传递知识，共享书香</p>
         </div>
 
-        <form class="form-content" action="https://formspree.io/f/your-form-id" method="POST">
+        <form class="form-content" name="donate-form" method="POST" data-netlify="true" action="/success.html">
+            <input type="hidden" name="form-name" value="donate-form">
             <div class="form-group">
                 <label>书籍类型 <span>*</span></label>
                 <select name="book_type" required>
