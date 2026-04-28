@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱心捐书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group label span {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .book-count {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .book-count input {
+            text-align: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .info-section h3 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .info-section ul {
+            list-style: none;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .info-section li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-section li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 爱心捐书</h1>
+            <p>传递知识，共享书香</p>
+        </div>
+
+        <form class="form-content" action="https://formspree.io/f/your-form-id" method="POST">
+            <div class="form-group">
+                <label>书籍类型 <span>*</span></label>
+                <select name="book_type" required>
+                    <option value="">请选择书籍类型</option>
+                    <option value="literature">文学小说</option>
+                    <option value="science">科普读物</option>
+                    <option value="children">儿童绘本</option>
+                    <option value="history">历史传记</option>
+                    <option value="art">艺术设计</option>
+                    <option value="technology">科技技术</option>
+                    <option value="education">教辅教材</option>
+                    <option value="magazine">期刊杂志</option>
+                    <option value="other">其他类型</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>捐书数量 <span>*</span></label>
+                    <div class="book-count">
+                        <input type="number" name="book_count" min="1" max="100" value="1" required>
+                        <span>本</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>联系人姓名 <span>*</span></label>
+                <input type="text" name="name" placeholder="请输入您的姓名" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>联系电话 <span>*</span></label>
+                    <input type="tel" name="phone" placeholder="请输入手机号" required>
+                </div>
+                <div class="form-group">
+                    <label>电子邮箱</label>
+                    <input type="email" name="email" placeholder="选填">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>备注信息</label>
+                <textarea name="message" placeholder="如有其他说明请填写..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">提交捐书信息</button>
+        </form>
+
+        <div class="info-section">
+            <h3>📋 捐书须知</h3>
+            <ul>
+                <li>所捐书籍需内容健康，保存完整</li>
+                <li>各类课外书、科普读物、儿童绘本均可</li>
+                <li>我们将在收到信息后尽快与您联系</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

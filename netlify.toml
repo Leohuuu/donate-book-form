@@ -1,0 +1,9 @@
+[build]
+  command = ""
+  publish = "."
+  functions = "functions"
+
+[[redirects]]
+  from = "/*"
+  to = "/Donate.html"
+  status = 200
